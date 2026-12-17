@@ -524,15 +524,13 @@ footer{
 
 /* ===== Floating About cards ===== */
 .about-card{
-  display:flex;
-  flex-direction:column;
-  gap:18px;
-  align-items:flex-start;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+  align-items:start;
 }
 
 .about-card .card{
-  width:300px;
-  max-width:calc(100% - 44px);
   padding:16px 18px;
   border-radius:14px;
   background:linear-gradient(145deg,rgba(24,38,60,.92),rgba(14,24,40,.92));
@@ -545,9 +543,9 @@ footer{
 }
 
 .about-card .card:nth-child(1){animation-duration:6s;}
-.about-card .card:nth-child(2){margin-left:36px;animation-duration:7s;animation-delay:-2s;}
-.about-card .card:nth-child(3){margin-left:12px;animation-duration:6.5s;animation-delay:-4s;}
-.about-card .card:nth-child(4){margin-left:44px;animation-duration:7.5s;animation-delay:-1s;}
+.about-card .card:nth-child(2){margin-top:30px;animation-duration:7s;animation-delay:-2s;}
+.about-card .card:nth-child(3){animation-duration:6.5s;animation-delay:-4s;}
+.about-card .card:nth-child(4){margin-top:30px;animation-duration:7.5s;animation-delay:-1s;}
 
 .about-card .card h4{font-size:15px;margin-bottom:4px;}
 .about-card .card p{font-size:13px;line-height:1.55;}
@@ -563,6 +561,12 @@ footer{
 @keyframes floatY{
   0%,100%{translate:0 0;}
   50%{translate:0 -10px;}
+}
+
+@media (max-width:520px){
+  .about-card{grid-template-columns:1fr;}
+  .about-card .card:nth-child(2),
+  .about-card .card:nth-child(4){margin-top:0;}
 }
 
 @media (prefers-reduced-motion:reduce){
