@@ -522,11 +522,67 @@ footer{
   .contact-buttons{flex-direction:column;}
 }
 
-/* ===== About + Education journey ===== */
+/* ===== About section: floating cards + education journey ===== */
 .about-grid{align-items:start;}
-.about-left .about-card{margin-top:32px;}
 
-.journey{padding-left:24px;max-width:300px;}
+/* --- floating cards --- */
+.about-left .about-card{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+  align-items:start;
+  margin-top:32px;
+}
+
+.about-left .about-card .card{
+  width:auto;
+  max-width:none;
+  margin-left:0;
+  padding:14px 16px;
+  border-radius:14px;
+  background:linear-gradient(145deg,rgba(24,38,60,.92),rgba(14,24,40,.92));
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:
+    0 18px 30px -12px rgba(0,0,0,.55),
+    0 4px 10px rgba(0,0,0,.25),
+    inset 0 1px 0 rgba(255,255,255,.06);
+  animation:floatY 6s ease-in-out infinite;
+}
+
+.about-left .about-card .card:nth-child(1){margin-left:0;animation-duration:6s;}
+.about-left .about-card .card:nth-child(2){margin-left:0;margin-top:26px;animation-duration:7s;animation-delay:-2s;}
+.about-left .about-card .card:nth-child(3){margin-left:0;animation-duration:6.5s;animation-delay:-4s;}
+.about-left .about-card .card:nth-child(4){margin-left:0;margin-top:26px;animation-duration:7.5s;animation-delay:-1s;}
+
+.about-left .about-card .card h4{font-size:14px;margin-bottom:4px;}
+.about-left .about-card .card p{font-size:12.5px;line-height:1.5;}
+
+.about-left .about-card .card:hover{
+  border-color:#22A6F2;
+  box-shadow:
+    0 26px 40px -14px rgba(34,166,242,.35),
+    0 6px 14px rgba(0,0,0,.3),
+    inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+@keyframes floatY{
+  0%,100%{translate:0 0;}
+  50%{translate:0 -10px;}
+}
+
+@media (max-width:520px){
+  .about-left .about-card{grid-template-columns:1fr;}
+  .about-left .about-card .card:nth-child(2),
+  .about-left .about-card .card:nth-child(4){margin-top:0;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .about-left .about-card .card{animation:none;}
+}
+
+/* --- education journey --- */
+.journey{position:relative;padding-left:24px;max-width:300px;}
+.journey::before{content:none;}
 
 .journey h3{
   font-family:'Space Grotesk',sans-serif;
@@ -547,6 +603,7 @@ footer{
   border-radius:50%;
   background:#08111f;
   border:2px solid #22A6F2;
+  box-shadow:none;
 }
 
 .j-item:not(:last-child)::after{
@@ -560,7 +617,7 @@ footer{
 }
 
 .j-item.now::before{background:#22A6F2;box-shadow:0 0 0 4px rgba(34,166,242,.2);}
-.j-item:last-child::before{border-style:dashed;}
+.j-item:last-child::before{background:#08111f;box-shadow:none;border-style:dashed;}
 
 .j-date{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#57C5FF;}
 .j-title{font-size:15px;font-weight:600;margin:2px 0;}
