@@ -1,23 +1,19 @@
-// ======================================
-// Smooth Scroll
-// ======================================
+// Smooth scroll for header links (nav + Hire Me button)
 document.querySelectorAll('header a[href^="#"]').forEach(link => {
-  link.addEventListener('click', function(e){
+  link.addEventListener('click', function (e) {
     e.preventDefault();
     const target = document.querySelector(this.getAttribute('href'));
-    if(target){
-      target.scrollIntoView({ behavior:'smooth' });
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
     }
   });
 });
 
-// ======================================
-// Navbar Effect
-// ======================================
+// Navbar background on scroll
 const header = document.querySelector("header");
 
 window.addEventListener("scroll", () => {
-  if(window.scrollY > 50){
+  if (window.scrollY > 50) {
     header.style.background = "rgba(8,17,31,.96)";
     header.style.boxShadow = "0 10px 30px rgba(0,0,0,.35)";
   } else {
@@ -26,16 +22,14 @@ window.addEventListener("scroll", () => {
   }
 });
 
-// ======================================
-// Scroll Animation
-// ======================================
+// Fade-in on scroll
 const elements = document.querySelectorAll(
   ".hero-left,.hero-right,.about-text,.card,.project-card,.skill-box,.contact"
 );
 
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    if(entry.isIntersecting){
+    if (entry.isIntersecting) {
       entry.target.style.opacity = "1";
       entry.target.style.transform = "translateY(0)";
     }
@@ -49,12 +43,10 @@ elements.forEach(el => {
   observer.observe(el);
 });
 
-// ======================================
-// Dashboard Hover
-// ======================================
+// Dashboard spotlight on mouse move
 const dashboard = document.querySelector(".dashboard-card");
 
-if(dashboard){
+if (dashboard) {
   dashboard.addEventListener("mousemove", (e) => {
     const rect = dashboard.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -68,22 +60,20 @@ if(dashboard){
   });
 }
 
-// ======================================
-// Animated Counter
-// ======================================
+// Animated counter for dashboard stats
 const counters = document.querySelectorAll(".stats h2");
 
 counters.forEach(counter => {
-  let original = counter.innerText;
-  let value = parseInt(original);
-  if(isNaN(value)) return;
+  const original = counter.innerText;
+  const value = parseInt(original);
+  if (isNaN(value)) return;
 
   let count = 0;
-  let speed = Math.ceil(value / 60);
+  const speed = Math.ceil(value / 60);
 
-  function update(){
+  function update() {
     count += speed;
-    if(count < value){
+    if (count < value) {
       counter.innerText = count + "+";
       requestAnimationFrame(update);
     } else {
@@ -93,9 +83,7 @@ counters.forEach(counter => {
   update();
 });
 
-// ======================================
-// Active Menu Highlight On Scroll
-// ======================================
+// Highlight the nav link for the section in view
 const sections = document.querySelectorAll("section[id]");
 const navLinks = document.querySelectorAll("nav a");
 
@@ -105,15 +93,51 @@ window.addEventListener("scroll", () => {
   sections.forEach(section => {
     const sectionTop = section.offsetTop - 120;
     const sectionHeight = section.offsetHeight;
-    if(window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight){
+    if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
       current = section.getAttribute("id");
     }
   });
 
   navLinks.forEach(link => {
     link.classList.remove("active");
-    if(link.getAttribute("href") === "#" + current){
+    if (link.getAttribute("href") === "#" + current) {
       link.classList.add("active");
     }
   });
 });
+
+// Certificate lightbox
+(function () {
+  const box = document.getElementById('lightbox');
+  const img = document.getElementById('lbImg');
+  const closeBtn = document.getElementById('lbClose');
+  if (!box || !img || !closeBtn) return;
+
+  function open(src) {
+    img.src = src;
+    box.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close() {
+    box.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.cert-thumb').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      open(link.getAttribute('href'));
+    });
+  });
+
+  closeBtn.addEventListener('click', close);
+
+  box.addEventListener('click', e => {
+    if (e.target === box) close();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') close();
+  });
+})();
