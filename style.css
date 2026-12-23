@@ -594,6 +594,13 @@ footer{
   .contact-buttons{flex-direction:column;}
 }
 
+/* ===== Certificate date: plain text ===== */
+.cert-date{
+  text-transform:none;
+  letter-spacing:0;
+  font-size:14px;
+  font-weight:500;
+}
 @media (prefers-reduced-motion:reduce){
   .about-left .about-card .card,
   .skill-stack .skill-box{animation:none;}
