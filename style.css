@@ -1,10 +1,5 @@
 /* =====================================================
-   GOOGLE FONT
-===================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
-/* =====================================================
-   RESET
+   Design
 ===================================================== */
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
@@ -17,9 +12,6 @@ body{
   line-height:1.7;
 }
 
-/* =====================================================
-   BACKGROUND
-===================================================== */
 body::before{
   content:"";
   position:fixed;
@@ -233,7 +225,7 @@ section{padding:110px 0;}
 }
 
 /* =====================================================
-   ABOUT: text, floating cards and education journey
+   ABOUT
 ===================================================== */
 .about-grid{
   display:grid;
@@ -244,7 +236,6 @@ section{padding:110px 0;}
 
 .about-text p{color:#A8B3C5;margin-bottom:20px;font-size:17px;}
 
-/* --- floating cards --- */
 .about-left .about-card{
   display:grid;
   grid-template-columns:repeat(2,1fr);
@@ -287,7 +278,6 @@ section{padding:110px 0;}
   50%{translate:0 -10px;}
 }
 
-/* --- education journey --- */
 .journey{position:relative;padding-left:24px;max-width:300px;}
 
 .journey h3{
@@ -418,7 +408,7 @@ section{padding:110px 0;}
 .proj-link i{font-size:11px;}
 
 /* =====================================================
-   SKILLS: layered stack with floating boxes
+   SKILLS
 ===================================================== */
 .skill-stack{
   display:flex;
@@ -491,32 +481,102 @@ section{padding:110px 0;}
 /* =====================================================
    CERTIFICATES
 ===================================================== */
-#certificates .project-content h3{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:18px;
-  margin-bottom:0;
+.cert-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:28px;
 }
 
-#certificates .project-content i{color:#22A6F2;}
-#certificates .project-content p{color:#A8B3C5;margin-bottom:6px;font-size:14px;}
+.cert-card{
+  background:#111C2E;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;
+  overflow:hidden;
+  transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
 
-.cert-header{
-  display:flex;
-  align-items:center;
-  gap:12px;
+.cert-card:hover{
+  transform:translateY(-8px);
+  border-color:#22A6F2;
+  box-shadow:0 20px 40px -14px rgba(34,166,242,.35);
+}
+
+.cert-thumb{
+  display:block;
+  height:200px;
+  padding:12px;
+  background:#0d1728;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  cursor:pointer;
+}
+
+.cert-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  transition:transform .4s ease;
+}
+
+.cert-card:hover .cert-thumb img{transform:scale(1.03);}
+
+.cert-body{padding:20px 22px 22px;}
+
+.cert-body h3{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:17px;
+  font-weight:700;
+  line-height:1.35;
+  margin-bottom:8px;
+}
+
+.cert-issuer{
+  font-size:14px;
+  color:#A8B3C5;
   margin-bottom:10px;
 }
 
-.cert-logo{
-  width:36px;
-  height:36px;
-  background:#fff;
-  border-radius:8px;
-  padding:5px;
-  object-fit:contain;
-  flex-shrink:0;
+.cert-date{
+  display:block;
+  font-size:14px;
+  font-weight:500;
+  color:#57C5FF;
+}
+
+/* Certificate lightbox */
+.lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(5,9,20,.92);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .3s ease, visibility .3s ease;
+  z-index:2000;
+}
+
+.lightbox.open{opacity:1;visibility:visible;}
+
+.lightbox img{
+  max-width:100%;
+  max-height:90vh;
+  border-radius:12px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+}
+
+.lb-close{
+  position:absolute;
+  top:18px;
+  right:24px;
+  background:none;
+  border:none;
+  color:#fff;
+  font-size:40px;
+  line-height:1;
+  cursor:pointer;
 }
 
 /* =====================================================
@@ -589,93 +649,13 @@ footer{
   .about-left .about-card{grid-template-columns:1fr;}
   .about-left .about-card .card:nth-child(2),
   .about-left .about-card .card:nth-child(4){margin-top:0;}
+  .cert-grid{grid-template-columns:1fr;}
   .btn,.btn-outline{width:100%;text-align:center;justify-content:center;}
   .hero-buttons{flex-direction:column;}
   .contact-buttons{flex-direction:column;}
 }
 
-/* ===== Certificate date: plain text ===== */
-.cert-date{
-  text-transform:none;
-  letter-spacing:0;
-  font-size:14px;
-  font-weight:500;
-}
 @media (prefers-reduced-motion:reduce){
   .about-left .about-card .card,
   .skill-stack .skill-box{animation:none;}
-}
-
-/* ===== Certificates: cards (restored) ===== */
-.cert-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:28px;
-}
-
-.cert-card{
-  background:#111C2E;
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:18px;
-  overflow:hidden;
-  transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
-}
-
-.cert-card:hover{
-  transform:translateY(-8px);
-  border-color:#22A6F2;
-  box-shadow:0 20px 40px -14px rgba(34,166,242,.35);
-}
-
-.cert-thumb{
-  display:block;
-  height:200px;
-  padding:12px;
-  background:#0d1728;
-  border-bottom:1px solid rgba(255,255,255,.08);
-}
-
-.cert-thumb.is-logo{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.cert-thumb.is-logo img{
-  width:96px;
-  height:96px;
-  flex:none;
-  padding:12px;
-  background:#fff;
-  border-radius:16px;
-  object-fit:contain;
-}
-
-.cert-body{padding:20px 22px 22px;}
-
-.cert-body h3{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:17px;
-  font-weight:700;
-  line-height:1.35;
-  margin-bottom:8px;
-}
-
-.cert-issuer{
-  font-size:14px;
-  color:#A8B3C5;
-  margin-bottom:10px;
-}
-
-.cert-date{
-  display:block;
-  font-size:14px;
-  font-weight:500;
-  color:#57C5FF;
-  text-transform:none;
-  letter-spacing:0;
-}
-
-@media(max-width:520px){
-  .cert-grid{grid-template-columns:1fr;}
 }
